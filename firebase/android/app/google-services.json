@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1026353770399",
+    "project_id": "neonapps-c5be1",
+    "storage_bucket": "neonapps-c5be1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1026353770399:android:c31bb7964f19f6c58b97aa",
+        "android_client_info": {
+          "package_name": "com.example.firebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBMevM7RnrN-EakJq_zS6WRO3B2ARj-iYY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

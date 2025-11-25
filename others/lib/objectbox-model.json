@@ -1,0 +1,61 @@
+{
+  "_note1": "KEEP THIS FILE! Check it into a version control system (VCS) like git.",
+  "_note2": "ObjectBox manages crucial IDs for your object model. See docs for details.",
+  "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
+  "entities": [
+    {
+      "id": "1:2153206692092400160",
+      "lastPropertyId": "6:7710677328496067497",
+      "name": "CoralFragment",
+      "properties": [
+        {
+          "id": "1:9203172445437118097",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:2650790277730972459",
+          "name": "title",
+          "indexId": "1:6971786185476034924",
+          "type": 9,
+          "flags": 2048
+        },
+        {
+          "id": "3:7711744998474802895",
+          "name": "species",
+          "indexId": "2:4110417395346095825",
+          "type": 9,
+          "flags": 2048
+        },
+        {
+          "id": "4:5597113492838189684",
+          "name": "creationDate",
+          "type": 10
+        },
+        {
+          "id": "5:4143067115337472454",
+          "name": "keyDetails",
+          "type": 9
+        },
+        {
+          "id": "6:7710677328496067497",
+          "name": "isAncient",
+          "type": 1
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "lastEntityId": "1:2153206692092400160",
+  "lastIndexId": "2:4110417395346095825",
+  "lastRelationId": "0:0",
+  "lastSequenceId": "0:0",
+  "modelVersion": 5,
+  "modelVersionParserMinimum": 5,
+  "retiredEntityUids": [],
+  "retiredIndexUids": [],
+  "retiredPropertyUids": [],
+  "retiredRelationUids": [],
+  "version": 1
+}
