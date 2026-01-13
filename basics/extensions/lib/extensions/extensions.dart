@@ -39,7 +39,7 @@ extension SetExtensions<T> on Set<T> {
   Set<T> get unique => {...this};
 
   Set<T> unionWith(Set<T> other) {
-    return this.union(other);
+    return union(other);
   }
 
   Set<T> differenceWith(Set<T> other) {
@@ -47,7 +47,7 @@ extension SetExtensions<T> on Set<T> {
   }
 }
 
-extension familyMapExtensions on Map<String, List<String>> {
+extension FamilyMapExtensions on Map<String, List<String>> {
   void addFamilyMember(String surname, String memberName) {
     if (this.containsKey(surname)) {
       this[surname]!.add(memberName);

@@ -14,35 +14,41 @@ class CacheManager {
     return prefs;
   }
 
-  Future<void> setPlaceName(String name) async {
+  void clearCache() async {
     final prefs = await getInstance();
-    await prefs.setString(CacheKeys.placeName.name, name);
+    await prefs.clear();
   }
 
-  Future<void> setVisitCount(String count) async {
+  void removeKey(CacheKeys key) async {
     final prefs = await getInstance();
-    await prefs.setString(CacheKeys.visitCount.name, count);
+    await prefs.remove(key.name);
   }
 
-  Future<void> setVisited(bool visited) async {
+  Future<void> setString(CacheKeys key, String value) async {
     final prefs = await getInstance();
-    await prefs.setBool(CacheKeys.visited.name, visited);
+    await prefs.setString(key.name, value);
+  } 
+  Future<String?> getString(CacheKeys key) async {
+    final prefs = await getInstance();
+    return prefs.getString(key.name);
   }
-
-  Future<String?> getPlaceName() async {
+  Future<void> setInt(CacheKeys key, int value) async {
     final prefs = await getInstance();
-    return prefs.getString(CacheKeys.placeName.name);
+    await prefs.setInt(key.name, value);
   }
-
-  Future<String?> getVisitCount() async {
+  Future<int?> getInt(CacheKeys key) async {
     final prefs = await getInstance();
-    return prefs.getString(CacheKeys.visitCount.name);
-  }
-
-  Future<bool?> getVisited() async {
-    final prefs = await getInstance();
-    return prefs.getBool(CacheKeys.visited.name);
+    return prefs.getInt(key.name);
   }
 }
 
 enum CacheKeys { placeName, visitCount, visited }
+
+class DestinationService {
+  CacheManager get cacheManager => CacheManager.instance;
+
+  void createDestianation(String name, int visitCount) {
+    cacheManager.setString(CacheKeys.placeName, name);
+    cacheManager.setInt(CacheKeys.visitCount, visitCount);
+  }
+}

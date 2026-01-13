@@ -1,58 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:notfication/service/notification_service.dart';
-import 'package:notfication/view/waiting_page.dart';
+import 'package:notfication/mixin/home_mixin.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatelessWidget with HomeMixin {
   const HomePage({super.key});
 
-  void _openCodeDialog(BuildContext context) {
-    final controller = TextEditingController();
-
-    showDialog(
-      context: context,
-      builder:
-          (ctx) => AlertDialog(
-            title: const Text("ACCESS CODE REQUIRED"),
-            content: TextField(
-              controller: controller,
-              decoration: const InputDecoration(
-                hintText: "Enter Decryption Code...",
-              ),
-              keyboardType: TextInputType.text,
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: const Text("CANCEL"),
-              ),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-                onPressed: () {
-                  String code = controller.text.trim();
-                  Navigator.pop(ctx);
-
-                  // 15 saniyelik geri sayımı başlat
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder:
-                          (context) =>
-                              WaitingPage(totalSeconds: 15, enteredCode: code),
-                    ),
-                  );
-                },
-                child: const Text("ACTIVATE DECRYPTION"),
-              ),
-            ],
-          ),
-    );
-  }
+  
 
   @override
   Widget build(BuildContext context) {
     // Uygulama açılır açılmaz bildirim servisini başlatır.
     // Bu, izin isteme mantığını da içerir.
-    NotificationService.init();
 
     return Scaffold(
       appBar: AppBar(
@@ -77,7 +34,7 @@ class HomePage extends StatelessWidget {
                 backgroundColor: Colors.green,
                 textStyle: const TextStyle(fontSize: 18),
               ),
-              onPressed: () => _openCodeDialog(context),
+              onPressed: () => openCodeDialog(context),
               child: const Text("DECRYPT MESSAGE"),
             ),
             const SizedBox(height: 40),
